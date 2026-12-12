@@ -2,7 +2,7 @@
 
 Install Panel 
 
-bash <(Ls https://github.com/mi19582009-glitch/Panel-Distro-on-termux/blob/main/xs2.sh)
+bash <(curl Ls https://github.com/mi19582009-glitch/Panel-Distro-on-termux/blob/main/xs2.sh)
 
 Clone Repository on GitHub
 
