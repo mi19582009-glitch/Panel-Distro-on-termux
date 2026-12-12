@@ -1,0 +1,88 @@
+{
+ "log": {
+  "loglevel": "warning",
+  "error": "/data/data/com.termux/files/home/xraysub/log/xray.log"
+ },
+ "inbounds": [
+  {
+   "tag": "vless",
+   "listen": "0.0.0.0",
+   "port": 22,
+   "protocol": "vless",
+   "settings": {
+    "clients": [],
+    "decryption": "none"
+   },
+   "streamSettings": {
+    "network": "tcp",
+    "security": "none"
+   }
+  },
+  {
+   "tag": "vmess",
+   "listen": "0.0.0.0",
+   "port": 23,
+   "protocol": "vmess",
+   "settings": {
+    "clients": []
+   },
+   "streamSettings": {
+    "network": "tcp",
+    "security": "none"
+   }
+  },
+  {
+   "tag": "trojan",
+   "listen": "0.0.0.0",
+   "port": 24,
+   "protocol": "trojan",
+   "settings": {
+    "clients": []
+   },
+   "streamSettings": {
+    "network": "tcp",
+    "security": "tls",
+    "tlsSettings": {
+     "certificates": [
+      {
+       "certificateFile": "/data/data/com.termux/files/home/xraysub/cert.pem",
+       "keyFile": "/data/data/com.termux/files/home/xraysub/key.pem"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "tag": "http",
+   "listen": "0.0.0.0",
+   "port": 25,
+   "protocol": "http",
+   "settings": {
+    "accounts": [],
+    "allowTransparent": false
+   }
+  },
+  {
+   "tag": "socks",
+   "listen": "0.0.0.0",
+   "port": 26,
+   "protocol": "socks",
+   "settings": {
+    "auth": "password",
+    "accounts": [],
+    "udp": true,
+    "ip": "IP-:1wlan0192.168.1.254pIPgoogle.com"
+   }
+  }
+ ],
+ "outbounds": [
+  {
+   "protocol": "freedom",
+   "tag": "direct"
+  },
+  {
+   "protocol": "blackhole",
+   "tag": "block"
+  }
+ ]
+}

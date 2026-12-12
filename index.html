@@ -1,0 +1,20 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XS — подписки Xray</title><link rel="stylesheet" href="style.css"></head><body>
+<header><b>XS</b> подписки и конфиги Xray <span id="xs" class="badge"></span><span class="sp"></span>
+<button onclick="X('start')">Старт</button><button onclick="X('restart')">Рестарт</button><button class="r" onclick="X('stop')">Стоп</button><button onclick="doctor()">Диагностика</button></header>
+<div id="err" class="err"></div>
+<main>
+<section class="wide"><h3>Сервер: IP и порты</h3>
+<div class="row"><select id="ipsel" onchange="pickip()"><option value="">— интерфейсы —</option></select>
+<button onclick="detect()">Найти IP (wlan0…)</button><button onclick="pub()">Публичный IP</button></div>
+<div class="row"><input id="host" placeholder="адрес в ссылках: IP или домен (не localhost)"></div>
+<div class="ports" id="ports"></div>
+<label><input type="checkbox" id="bo"> слушать только на этом IP (иначе на всех интерфейсах)</label>
+<div class="row"><button onclick="saveServer()">Применить и пересобрать ссылки</button></div>
+<small id="info">Порты: 1–65535 (больше невозможно — порт 16-битный). Порты ниже 1024 в Termux без root не откроются.</small></section>
+<section><h3>Новый пользователь</h3><div class="row"><input id="nn" placeholder="имя (латиница)"><input id="nd" value="30" placeholder="дней, 0 = бессрочно"></div>
+<button onclick="add()">Создать подписку и конфиги</button></section>
+<section class="wide"><h3>Подписки</h3><div class="tw"><table><thead><tr><th>Имя</th><th>Статус</th><th>До</th><th>Ссылка на подписку</th><th>Протоколы</th><th>Действия</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main>
+<div id="modal" class="modal" onclick="if(event.target===this)this.style.display='none'"><div class="box"><h3 id="mt"></h3><pre id="mb"></pre><button onclick="cp($('mb').textContent)">Копировать</button><button class="r" onclick="document.getElementById('modal').style.display='none'">Закрыть</button></div></div>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,18 @@
+{
+ "server": {
+  "host": "IP-:1wlan0192.168.1.254pIPgoogle.com",
+  "ss_method": "chacha20-ietf-poly1305",
+  "sub_port": 2231,
+  "ports": {
+   "vless": 22,
+   "vmess": 23,
+   "trojan": 24,
+   "http": 25,
+   "socks": 26,
+   "sub": 31
+  },
+  "ss_next": 2234,
+  "ss_base": 32
+ },
+ "users": {}
+}
